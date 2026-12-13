@@ -65,6 +65,40 @@ test('noConsoleErrors', async (b) => {
   await ctx.close();
 });
 
+// ---------- Task 2 ----------
+test('servicesCount', async (b) => {
+  const { ctx, page } = await open(b);
+  const titles = await page.$$eval('.service-card h3', (els) => els.map((e) => e.textContent.trim()));
+  const expected = ['Atendimento WhatsApp com IA', 'Agenda automática', 'Automação de processos', 'Diagnóstico de IA + LGPD'];
+  assert(titles.length === 4, `expected 4 .service-card, got ${titles.length}`);
+  assert(JSON.stringify(titles) === JSON.stringify(expected), `service titles: ${titles.join(' / ')}`);
+  await ctx.close();
+});
+
+test('processSteps', async (b) => {
+  const { ctx, page } = await open(b);
+  const steps = await page.$$eval('.step h3', (els) => els.map((e) => e.textContent.trim()));
+  const expected = ['Diagnóstico', 'Desenho', 'Implantação', 'Acompanhamento'];
+  assert(JSON.stringify(steps) === JSON.stringify(expected), `steps: ${steps.join(' / ')}`);
+  await ctx.close();
+});
+
+test('trustStrip', async (b) => {
+  const { ctx, page } = await open(b);
+  const txt = await page.textContent('.credentials');
+  assert(txt.includes('30+ anos'), 'credentials must mention 30+ anos');
+  assert(txt.includes('LGPD'), 'credentials must mention LGPD');
+  await ctx.close();
+});
+
+test('noFakeProof', async (b) => {
+  const { ctx, page } = await open(b);
+  const txt = (await page.textContent('body')).toLowerCase();
+  for (const bad of ['depoimento', 'clientes atendidos', 'empresas atendidas']) assert(!txt.includes(bad), `forbidden text: ${bad}`);
+  assert(txt.includes('equipe técnica especializada'), 'must mention equipe técnica especializada');
+  await ctx.close();
+});
+
 // ---------- runner ----------
 const browser = await chromium.launch();
 let failed = 0;

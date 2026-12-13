@@ -123,6 +123,64 @@ a { color: inherit; }
 .credentials, .problem, .services, .process, .about, .faq, .cta-final { padding: var(--section) 0; }
 .credentials:empty, .problem:empty, .services:empty, .process:empty, .about:empty, .faq:empty { padding: 0; }
 
+.section-intro { margin-bottom: clamp(32px, 4vw, 56px); }
+.section-intro p { color: var(--muted); font-size: var(--step-1); }
+
+/* Credentials */
+.credentials { background: var(--white); border-bottom: 1px solid var(--line); padding: clamp(40px, 5vw, 64px) 0; }
+.cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cred { border-left: 3px solid var(--amber); padding-left: 20px; }
+.cred p { margin: 0; color: var(--muted); font-size: var(--step--1); }
+.cred .cred-big { color: var(--ink); font-size: var(--step-1); font-weight: 600; margin-bottom: 4px; }
+
+/* Problem → solution */
+.compare { border-top: 2px solid var(--ink); }
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.compare-row p { margin: 0; }
+.compare-row p:first-child { color: var(--muted); }
+.compare-row p:last-child { font-weight: 500; }
+.compare-head { padding: 14px 0; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+.compare-head span:last-child { color: var(--amber-deep); }
+
+/* Services */
+.services { background: var(--white); }
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.service-card { padding: 36px 36px 36px 0; border-bottom: 1px solid var(--line); }
+.service-card:nth-child(even) { padding: 36px 0 36px 36px; border-left: 1px solid var(--line); }
+.service-card p { color: var(--muted); }
+.guard { margin: 18px 0 0; font-size: var(--step--1); color: var(--ink) !important; background: #FBF4E2; border-left: 3px solid var(--amber); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+.guard strong { color: var(--amber-deep); }
+
+/* Process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
+.step { position: relative; padding-top: 56px; }
+.step::before { content: ""; position: absolute; top: 19px; left: 44px; right: -28px; border-top: 1px solid var(--line); }
+.step:last-child::before { display: none; }
+.step-n { position: absolute; top: 0; left: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--amber); font-weight: 700; }
+.step p { color: var(--muted); font-size: var(--step--1); }
+
+/* About */
+.about { background: var(--graphite); color: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+.about h2 { max-width: 16ch; }
+.about p { color: var(--muted-dark); }
+.certs { font-size: var(--step--1); border-top: 1px solid var(--line-dark); padding-top: 16px; }
+.roles { margin: 0; display: grid; gap: 20px; }
+.roles div { border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 24px; }
+.roles div:first-child { border-color: var(--amber); }
+.roles dt { font-weight: 600; font-size: var(--step-1); margin-bottom: 6px; }
+.roles dd { margin: 0; color: var(--muted-dark); }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 5vw, 72px); align-items: start; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font-weight: 600; font-size: var(--step-0); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 400; color: var(--amber-deep); transition: transform .2s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { color: var(--muted); margin: 0 0 20px; }
+
 /* Final CTA */
 .cta-final { background: var(--graphite); color: var(--white); text-align: center; }
 .cta-inner { display: flex; flex-direction: column; align-items: center; }
@@ -155,6 +213,18 @@ a { color: inherit; }
   }
   .nav.open { display: flex; }
   .footer-inner { grid-template-columns: 1fr; }
+  .cred-grid, .about-grid, .faq-grid { grid-template-columns: 1fr; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card, .service-card:nth-child(even) { padding: 28px 0; border-left: 0; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step::before { display: none; }
+}
+@media (max-width: 560px) {
+  .compare-row { grid-template-columns: 1fr; gap: 6px; }
+  .compare-head { display: none; }
+  .compare-row p:first-child::before { content: "Hoje: "; font-weight: 600; }
+  .compare-row p:last-child::before { content: "Com a XP: "; font-weight: 600; color: var(--amber-deep); }
+  .steps { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
