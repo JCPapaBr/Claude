@@ -134,6 +134,50 @@ test('contentVisibleWithoutJs', async (b) => {
   await ctx.close();
 });
 
+// ---------- Final review fixes ----------
+test('mobileNavWithoutJs', async (b) => {
+  const { ctx, page } = await open(b, { viewport: { width: 360, height: 800 }, javaScriptEnabled: false });
+  assert(await page.isVisible('.nav a[href="#servicos"]'), 'without JS, nav links must be reachable on mobile');
+  assert(!(await page.isVisible('.nav-toggle')), 'without JS, the inert Menu button must be hidden');
+  await ctx.close();
+});
+
+test('escReturnsFocus', async (b) => {
+  const { ctx, page } = await open(b, { viewport: { width: 360, height: 800 } });
+  await page.click('.nav-toggle');
+  await page.focus('.nav a[href="#sobre"]');
+  await page.keyboard.press('Escape');
+  assert(!(await page.isVisible('.nav')), 'Esc closes the menu');
+  assert(await page.evaluate(() => document.activeElement.classList.contains('nav-toggle')), 'focus returns to Menu button');
+  await ctx.close();
+});
+
+test('focusRingVisibleOnLight', async (b) => {
+  const { ctx, page } = await open(b);
+  await page.focus('.faq summary');
+  const c = await page.$eval('.faq summary', (el) => getComputedStyle(el).outlineColor);
+  assert(c === 'rgb(138, 98, 16)', `focus ring on light bg should be amber-deep, got ${c}`);
+  await ctx.close();
+});
+
+test('anchorsClearHeader', async (b) => {
+  const { ctx, page } = await open(b);
+  const pad = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop));
+  const h = await page.$eval('.site-header', (el) => el.offsetHeight);
+  assert(pad >= h, `scroll-padding-top ${pad} must be >= header ${h}`);
+  await ctx.close();
+});
+
+test('copyConsistency', async (b) => {
+  const { ctx, page } = await open(b);
+  const txt = (await page.textContent('body')).toLowerCase();
+  assert(!txt.includes('diagnóstico gratuito'), 'free offer must be the "conversa inicial", not the paid Diagnóstico');
+  assert(txt.includes('conversa inicial gratuita'), 'must offer conversa inicial gratuita');
+  assert(!(await page.textContent('.credentials')).includes('consentimento e controle'), 'LGPD: consent is one legal basis, not always required');
+  assert((await page.textContent('#faq')).includes('API oficial'), 'FAQ must mention the official WhatsApp Business API');
+  await ctx.close();
+});
+
 // ---------- runner ----------
 const browser = await chromium.launch();
 let failed = 0;

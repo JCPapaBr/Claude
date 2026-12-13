@@ -28,7 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: var(--font);
@@ -46,6 +46,8 @@ h3 { font-size: var(--step-1); letter-spacing: -0.01em; }
 p { margin: 0 0 1em; max-width: 66ch; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+/* Light sections: darker ring for 3:1 contrast */
+.credentials :focus-visible, .problem :focus-visible, .services :focus-visible, .process :focus-visible, .faq :focus-visible { outline-color: var(--amber-deep); }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--amber); color: var(--ink); padding: 8px 14px; z-index: 100; }
@@ -148,7 +150,7 @@ a { color: inherit; }
 .service-card { padding: 36px 36px 36px 0; border-bottom: 1px solid var(--line); }
 .service-card:nth-child(even) { padding: 36px 0 36px 36px; border-left: 1px solid var(--line); }
 .service-card p { color: var(--muted); }
-.guard { margin: 18px 0 0; font-size: var(--step--1); color: var(--ink) !important; background: #FBF4E2; border-left: 3px solid var(--amber); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+.service-card .guard { margin: 18px 0 0; font-size: var(--step--1); color: var(--ink); background: #FBF4E2; border-left: 3px solid var(--amber); padding: 10px 14px; border-radius: 0 6px 6px 0; }
 .guard strong { color: var(--amber-deep); }
 
 /* Process */
@@ -205,13 +207,16 @@ a { color: inherit; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
   .chat, .demo figcaption { margin-left: 0; }
-  .nav-toggle { display: inline-block; }
-  .nav {
-    display: none; position: absolute; top: 100%; left: 0; right: 0;
+  .header-inner { flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  .nav { flex-wrap: wrap; gap: 10px 18px; }
+  .js .header-inner { flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; }
+  .js .nav-toggle { display: inline-block; }
+  .js .nav {
+    display: none; flex-wrap: nowrap; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: flex-start; gap: 18px;
     background: var(--ink); padding: 20px var(--gutter) 28px; border-bottom: 1px solid var(--line-dark);
   }
-  .nav.open { display: flex; }
+  .js .nav.open { display: flex; }
   .footer-inner { grid-template-columns: 1fr; }
   .cred-grid, .about-grid, .faq-grid { grid-template-columns: 1fr; }
   .service-grid { grid-template-columns: 1fr; }
