@@ -178,6 +178,15 @@ test('copyConsistency', async (b) => {
   await ctx.close();
 });
 
+test('noPlaceholders', async (b) => {
+  const { ctx, page } = await open(b);
+  const txt = await page.textContent('body');
+  assert(!/\[[^\]]*\]/.test(txt), `placeholder left on page: ${txt.match(/\[[^\]]*\]/)}`);
+  assert(txt.includes('Juan Carlos H. Ojeda'), 'owner name missing');
+  assert(txt.includes('MBA em Compliance'), 'MBA em Compliance missing');
+  await ctx.close();
+});
+
 // ---------- runner ----------
 const browser = await chromium.launch();
 let failed = 0;
