@@ -1,0 +1,8 @@
+{
+  "name": "xp-consultoria-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  }
+}
