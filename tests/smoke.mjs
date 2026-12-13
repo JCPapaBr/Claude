@@ -99,6 +99,41 @@ test('noFakeProof', async (b) => {
   await ctx.close();
 });
 
+// ---------- Task 3 ----------
+test('faqToggles', async (b) => {
+  const { ctx, page } = await open(b);
+  await page.click('.faq summary');
+  assert(await page.$eval('.faq details', (d) => d.open), 'first FAQ item should open on click');
+  await ctx.close();
+});
+
+test('mobileMenu', async (b) => {
+  const { ctx, page } = await open(b, { viewport: { width: 360, height: 800 } });
+  assert(!(await page.isVisible('.nav')), 'nav should be hidden on mobile before toggle');
+  await page.click('.nav-toggle');
+  assert(await page.isVisible('.nav'), 'nav should be visible after toggle');
+  assert((await page.getAttribute('.nav-toggle', 'aria-expanded')) === 'true', 'aria-expanded should be true');
+  await page.click('.nav a[href="#servicos"]');
+  assert(!(await page.isVisible('.nav')), 'nav should close after choosing a link');
+  await ctx.close();
+});
+
+test('revealShowsOnScroll', async (b) => {
+  const { ctx, page } = await open(b);
+  await page.$eval('#faq', (el) => el.scrollIntoView());
+  await page.waitForTimeout(1800); // smooth scroll + 0.6s fade
+  const op = await page.$eval('#faq h2', (el) => getComputedStyle(el).opacity);
+  assert(op === '1', `revealed heading opacity should be 1, got ${op}`);
+  await ctx.close();
+});
+
+test('contentVisibleWithoutJs', async (b) => {
+  const { ctx, page } = await open(b, { javaScriptEnabled: false });
+  const ops = await page.$$eval('.reveal', (els) => els.map((e) => getComputedStyle(e).opacity));
+  assert(ops.length > 0 && ops.every((o) => o === '1'), `without JS all .reveal must be visible: ${ops.join(',')}`);
+  await ctx.close();
+});
+
 // ---------- runner ----------
 const browser = await chromium.launch();
 let failed = 0;
